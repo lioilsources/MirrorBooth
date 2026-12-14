@@ -106,7 +106,7 @@ jobs:
 
   build-ios-debug:
     name: iOS Debug Build (Simulator)
-    runs-on: macos-15
+    runs-on: xcode-27
     needs: test
 
     steps:
