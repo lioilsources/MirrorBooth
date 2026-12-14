@@ -166,6 +166,9 @@ def test_real_flutter_roundtrip(tmp_path):
         app,
         ignore=shutil.ignore_patterns("build", ".dart_tool", "ios", "android", "macos", "windows", "linux", "web"),
     )
+    # telemetry_test.dart reads ../docs/telemetry.md, so mirror the repo layout.
+    (tmp_path / "docs").mkdir()
+    shutil.copy(PROJECT_ROOT / "docs" / "telemetry.md", tmp_path / "docs" / "telemetry.md")
     rc = integrate.integrate(make_run(tmp_path), "hologram", "Holo", "◇", "art", app_dir=app)
     assert rc == 0
     out = subprocess.run(["flutter", "test", "test/shader_contract_test.dart"], cwd=app, capture_output=True, text=True)
