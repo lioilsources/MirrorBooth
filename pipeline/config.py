@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -14,7 +15,9 @@ LLMProvider = Literal["spark", "anthropic"]
 
 # LiteLLM gateway on SPARK. ShaderGen window per the SPARK schedule: llm 17:00-01:00 with
 # `openclaw-default` (qwen36, also vision) and `bench-nano` (Nano-30B); outside it no LLM is served.
-DEFAULT_GATEWAY_URL = "http://192.168.88.66:8080/v1"
+# The address comes from the environment (SPARK_BASE_URL in pipeline/.env, or SPARK_HOST);
+# it never lives in this public repo.
+DEFAULT_GATEWAY_URL = f"http://{os.environ.get('SPARK_HOST', 'spark-host')}:8080/v1"
 
 
 class Settings(BaseSettings):
