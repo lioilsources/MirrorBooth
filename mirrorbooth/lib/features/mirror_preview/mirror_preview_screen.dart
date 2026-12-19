@@ -20,7 +20,7 @@ import '../../core/shader_provider.dart';
 import '../../core/mirror_filter.dart';
 import '../../l10n/l10n.dart';
 import '../../services/deep_link.dart';
-import '../../services/review_prompter.dart';
+import '../../services/review_moments.dart';
 import '../../services/shutter_button_channel.dart';
 import '../../telemetry/telemetry_dictionary.dart';
 import '../paywall/entitlement_controller.dart';
@@ -220,7 +220,7 @@ class _MirrorPreviewScreenState extends ConsumerState<MirrorPreviewScreen>
       flow.end('ok', {'fallback': fallback});
       Telemetry.activation();
       _flashController.forward(from: 0.0);
-      ref.read(reviewPrompterProvider).photoDone().ignore();
+      reviewSuccess('photo_saved');
       if (ShareService.isSupported) {
         _offerPhotoShare(tempFile);
         tempFile = null; // kept until the next capture, for the share action
@@ -280,8 +280,10 @@ class _MirrorPreviewScreenState extends ConsumerState<MirrorPreviewScreen>
             center: size.center(Offset.zero), width: 1, height: 1),
       );
       flow.end(shareResult(status.name));
-      if (status.name != 'dismissed') Telemetry.activation();
-      ref.read(reviewPrompterProvider).photoDone().ignore();
+      if (status.name != 'dismissed') {
+        Telemetry.activation();
+        reviewHappyMoment('shared');
+      }
     } catch (e) {
       _log('share failed: $e');
       flow.end('error');
@@ -482,7 +484,7 @@ class _MirrorPreviewScreenState extends ConsumerState<MirrorPreviewScreen>
   /// [kind] is the `error_shown` kind.
   void _showError(String kind, String Function(AppLocalizations l) message) {
     Telemetry.errorShown(kind);
-    ref.read(reviewPrompterProvider).errorShown();
+    reviewNegative(kind);
     if (!mounted) return;
     showDialog<void>(
       context: context,
@@ -536,7 +538,9 @@ class _MirrorPreviewScreenState extends ConsumerState<MirrorPreviewScreen>
       // control playback volume as usual.
       _setShutterClaimed(next.phase == RecordingPhase.idle ||
           next.phase == RecordingPhase.recording);
-      if (next.error != null) ref.read(reviewPrompterProvider).errorShown();
+      if (next.error case final error? when error != prev?.error) {
+        reviewNegative(recordingErrorKind(error));
+      }
       if (next.error != null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -740,11 +744,8 @@ class _MirrorPreviewScreenState extends ConsumerState<MirrorPreviewScreen>
                   _CallButton(),
                   const SizedBox(height: 12),
                 ],
-                // Only builds that can measure have anything to switch off.
-                if (Telemetry.isConfigured) ...[
-                  _SettingsButton(),
-                  const SizedBox(height: 12),
-                ],
+                _SettingsButton(),
+                const SizedBox(height: 12),
                 Semantics(
                   button: true,
                   label: context.l10n.a11yToggleLog,

@@ -373,4 +373,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get statsToggleHint =>
       'ऐप को बेहतर बनाने में मदद करते हैं। केवल कौन-सी सुविधाएँ कितनी देर इस्तेमाल हुईं, कभी आपकी फ़ोटो या आपकी पहचान बताने वाली कोई चीज़ नहीं।';
+
+  @override
+  String get rateApp => 'ऐप को रेटिंग दें';
 }

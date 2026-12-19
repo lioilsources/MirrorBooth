@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../core/mirror_filter.dart';
@@ -16,6 +17,8 @@ import 'entitlement_controller.dart';
 Future<void> showPaywallSheet(
     BuildContext context, FilterCollection collection) async {
   Telemetry.screen(kScreenPaywall);
+  Ol1nLiveOps.paywallView();
+  final container = ProviderScope.containerOf(context, listen: false);
   try {
     await showModalBottomSheet<void>(
       context: context,
@@ -26,6 +29,10 @@ Future<void> showPaywallSheet(
     );
   } finally {
     Telemetry.screen('camera');
+    // Closed without buying: no review prompt right after.
+    if (!container.read(entitlementProvider).owns(collection)) {
+      Ol1nLiveOps.paywallClosed();
+    }
   }
 }
 

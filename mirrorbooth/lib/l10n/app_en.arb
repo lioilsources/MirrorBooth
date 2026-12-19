@@ -292,5 +292,9 @@
   "statsToggleHint": "Helps improve the app. Only which features are used and how long, never your photos or anything that identifies you.",
   "@statsToggleHint": {
     "description": "Explanation under the anonymous statistics switch"
+  },
+  "rateApp": "Rate the app",
+  "@rateApp": {
+    "description": "Settings row that opens the app page in the App Store or Google Play to rate it"
   }
 }

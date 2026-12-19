@@ -4,16 +4,17 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/store_links.dart';
 import 'features/mirror_preview/mirror_preview_screen.dart';
 import 'features/paywall/entitlement_controller.dart';
 import 'features/video_call/room_entry_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'services/attribution_service.dart';
 import 'services/deep_link.dart';
-import 'services/review_prompter.dart';
 import 'telemetry/telemetry_dictionary.dart';
 import 'telemetry/telemetry_setup.dart';
 
@@ -27,9 +28,17 @@ Future<void> main() async {
   // Preloaded so cached entitlements are readable synchronously on first
   // build — owners never see a locked-badge flash.
   final prefs = await SharedPreferences.getInstance();
-  // Before the first prefs write of this launch (the review prompter's
-  // launch counter), so a returning user is not counted as a new install.
+  // Before the first prefs write of this launch (the review prompt state),
+  // so a returning user is not counted as a new install.
   startTelemetry(prefs);
+  // The review prompt rules of ol1n_liveops; its state shares the prefs.
+  await Ol1nLiveOps.init(LiveOpsConfig(
+    app: kTelemetryApp,
+    appVersion: kAppVersion,
+    appStoreId: StoreLinks.appStoreId,
+    store: PrefsTelemetryStore(prefs),
+    meter: Telemetry.track,
+  ));
   runApp(ProviderScope(
     overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
     child: const MirrorBoothApp(),
@@ -51,7 +60,6 @@ class _MirrorBoothAppState extends ConsumerState<MirrorBoothApp> {
   @override
   void initState() {
     super.initState();
-    ref.read(reviewPrompterProvider).recordLaunch();
     AttributionService.captureOnFirstOpen().ignore();
     // Emits the link that launched the app first, then any later ones.
     _links = AppLinks().uriLinkStream.listen(

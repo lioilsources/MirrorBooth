@@ -368,4 +368,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get statsToggleHint =>
       'Uygulamayı geliştirmeye yardımcı olur. Yalnızca hangi özelliklerin ne kadar süre kullanıldığı; fotoğraflarınız veya sizi tanımlayan hiçbir şey asla.';
+
+  @override
+  String get rateApp => 'Uygulamayı değerlendir';
 }

@@ -110,5 +110,6 @@
   "bundleCredited": "{count, plural, =1{You already own 1 collection, we've credited it} other{You already own {count} collections, we've credited them}}",
   "a11ySettings": "Réglages",
   "statsToggle": "Statistiques d’utilisation anonymes",
-  "statsToggleHint": "Aident à améliorer l’app. Uniquement les fonctions utilisées et leur durée, jamais vos photos ni rien qui vous identifie."
+  "statsToggleHint": "Aident à améliorer l’app. Uniquement les fonctions utilisées et leur durée, jamais vos photos ni rien qui vous identifie.",
+  "rateApp": "Noter l'app"
 }

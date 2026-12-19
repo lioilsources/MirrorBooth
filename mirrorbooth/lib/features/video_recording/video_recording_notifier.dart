@@ -9,7 +9,7 @@ import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../services/review_prompter.dart';
+import '../../services/review_moments.dart';
 import 'audio_recorder_service.dart';
 import 'ffmpeg_service.dart';
 import 'frame_recorder.dart';
@@ -169,7 +169,7 @@ class VideoRecordingNotifier extends Notifier<VideoRecordingState> {
       await Gal.putVideo(path);
       flow.end('ok');
       state = state.copyWith(isSaved: true);
-      ref.read(reviewPrompterProvider).videoDone().ignore();
+      reviewSuccess('video_saved');
     } on GalException catch (e) {
       flow.end(switch (e.type) {
         GalExceptionType.accessDenied => 'denied',
