@@ -368,4 +368,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get statsToggleHint =>
       'Membantu meningkatkan aplikasi. Hanya fitur mana yang dipakai dan berapa lama, tidak pernah foto Anda atau apa pun yang mengidentifikasi Anda.';
+
+  @override
+  String get rateApp => 'Beri nilai aplikasi';
 }

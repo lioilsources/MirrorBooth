@@ -374,4 +374,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get statsToggleHint =>
       'Hilft, die App zu verbessern. Nur welche Funktionen wie lange genutzt werden, nie deine Fotos oder etwas, das dich identifiziert.';
+
+  @override
+  String get rateApp => 'App bewerten';
 }

@@ -73,6 +73,12 @@ final _paidCollections = {
 
 const _saveResults = {'denied', 'no_space'};
 
+/// The main actions (`core_action`) and the happy moments that may ask for
+/// a review (`review_requested`), sent by ol1n_liveops through
+/// `Telemetry.track` (`lib/services/review_moments.dart`).
+const kCoreActions = {'photo_saved', 'video_saved'};
+const kReviewMoments = {...kCoreActions, 'shared'};
+
 /// The one event dictionary of MirrorBooth, mirrored in `docs/telemetry.md`.
 /// No property describes what is in a photo or a video: only which filter,
 /// collection or audio effect was on, counts, and outcomes.
@@ -137,6 +143,10 @@ final appDictionary = TelemetryDictionary(
         'item': EnumProp({..._paidCollections, 'bundle'}),
         'source': const EnumProp({'paywall', 'store_page'}),
       },
+    ),
+    ...TelemetryDictionary.liveOps(
+      coreActions: kCoreActions,
+      moments: kReviewMoments,
     ),
   },
 );

@@ -110,5 +110,6 @@
   "bundleCredited": "{count, plural, =1{You already own 1 collection, we've credited it} other{You already own {count} collections, we've credited them}}",
   "a11ySettings": "सेटिंग्स",
   "statsToggle": "अनाम उपयोग आँकड़े",
-  "statsToggleHint": "ऐप को बेहतर बनाने में मदद करते हैं। केवल कौन-सी सुविधाएँ कितनी देर इस्तेमाल हुईं, कभी आपकी फ़ोटो या आपकी पहचान बताने वाली कोई चीज़ नहीं।"
+  "statsToggleHint": "ऐप को बेहतर बनाने में मदद करते हैं। केवल कौन-सी सुविधाएँ कितनी देर इस्तेमाल हुईं, कभी आपकी फ़ोटो या आपकी पहचान बताने वाली कोई चीज़ नहीं।",
+  "rateApp": "ऐप को रेटिंग दें"
 }

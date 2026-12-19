@@ -1,15 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/app_localizations.dart';
 import 'telemetry_dictionary.dart';
 
-/// `TelemetryStore` over the SharedPreferences instance the app already
-/// loads in `main` (README pattern; no extra dependency).
-class PrefsTelemetryStore implements TelemetryStore {
+/// `TelemetryStore` (and the same-shaped `LiveOpsStore` of the review
+/// prompt) over the SharedPreferences instance the app already loads in
+/// `main` (README pattern; no extra dependency).
+class PrefsTelemetryStore implements TelemetryStore, LiveOpsStore {
   PrefsTelemetryStore(this._prefs);
   final SharedPreferences _prefs;
 

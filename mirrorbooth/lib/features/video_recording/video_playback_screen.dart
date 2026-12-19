@@ -5,7 +5,7 @@ import 'package:video_player/video_player.dart';
 import 'dart:io';
 
 import '../../l10n/l10n.dart';
-import '../../services/review_prompter.dart';
+import '../../services/review_moments.dart';
 import '../../services/share_service.dart';
 import '../../telemetry/telemetry_dictionary.dart';
 import 'audio_effect_strip.dart';
@@ -58,7 +58,7 @@ class _VideoPlaybackScreenState extends ConsumerState<VideoPlaybackScreen> {
         origin: origin,
       );
       flow.end(shareResult(status.name));
-      ref.read(reviewPrompterProvider).videoDone().ignore();
+      if (status.name != 'dismissed') reviewHappyMoment('shared');
     } catch (e) {
       debugPrint('shareVideo failed: $e');
       flow.end('error');
