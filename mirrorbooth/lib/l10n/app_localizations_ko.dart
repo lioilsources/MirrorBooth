@@ -368,4 +368,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rateApp => '앱 평가하기';
+
+  @override
+  String get allFilters => '모든 필터';
 }

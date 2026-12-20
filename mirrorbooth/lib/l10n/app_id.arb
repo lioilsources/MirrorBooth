@@ -111,5 +111,6 @@
   "a11ySettings": "Pengaturan",
   "statsToggle": "Statistik penggunaan anonim",
   "statsToggleHint": "Membantu meningkatkan aplikasi. Hanya fitur mana yang dipakai dan berapa lama, tidak pernah foto Anda atau apa pun yang mengidentifikasi Anda.",
-  "rateApp": "Beri nilai aplikasi"
+  "rateApp": "Beri nilai aplikasi",
+  "allFilters": "Semua filter"
 }

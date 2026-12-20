@@ -372,4 +372,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateApp => 'Rate the app';
+
+  @override
+  String get allFilters => 'All filters';
 }

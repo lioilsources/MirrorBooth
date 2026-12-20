@@ -375,4 +375,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rateApp => 'Avaliar o app';
+
+  @override
+  String get allFilters => 'Todos os filtros';
 }

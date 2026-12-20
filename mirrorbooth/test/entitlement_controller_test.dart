@@ -10,6 +10,7 @@ import 'package:mirrorbooth/features/mirror_preview/filter_strip.dart';
 import 'package:mirrorbooth/features/paywall/entitlement_controller.dart';
 import 'package:mirrorbooth/features/paywall/paywall_sheet.dart';
 import 'package:mirrorbooth/l10n/app_localizations.dart';
+import 'package:mirrorbooth/services/pass_access.dart';
 import 'package:mirrorbooth/services/purchase_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -440,6 +441,100 @@ void main() {
     test('no bundle when the store returns no tier', () async {
       final (c, _, _) = await _makeController(products: [_product(_artId)]);
       expect(c.state.bundle, isNull);
+    });
+  });
+
+  group('Ol1n Pass', () {
+    test('unlocks every paid collection while it lasts', () async {
+      final (c, service, prefs) = await _makeController(
+          products: [_product(_artId), ..._tiers()]);
+      final pass = ValueNotifier(false);
+      c.attachPass(pass);
+      expect(c.state.owns(FilterCollection.art), isFalse);
+
+      pass.value = true;
+      expect(_allPaid.every(c.state.owns), isTrue);
+      expect(c.state.bundle, isNull);
+      await c.buy(FilterCollection.art);
+      expect(service.bought, isEmpty);
+
+      // A refund takes it away; the Pass is never stored as owned packs.
+      pass.value = false;
+      expect(c.state.owns(FilterCollection.art), isFalse);
+      expect(c.state.owned, isEmpty);
+      expect(prefs.getStringList('owned_collections'), isNull);
+      expect(c.state.bundle?.id, _bundleId);
+    });
+
+    test('individually bought packs survive a refunded Pass', () async {
+      final (c, _, _) = await _makeController(prefsValues: {
+        'owned_collections': ['art'],
+      });
+      final pass = ValueNotifier(true);
+      c.attachPass(pass);
+      expect(_allPaid.every(c.state.owns), isTrue);
+      pass.value = false;
+      expect(c.state.owns(FilterCollection.art), isTrue);
+      expect(c.state.owns(FilterCollection.fantasy), isFalse);
+    });
+
+    test('an owned Pass at attach time unlocks at once', () async {
+      final (c, _, _) = await _makeController();
+      c.attachPass(ValueNotifier(true));
+      expect(c.state.hasPass, isTrue);
+    });
+
+    test('is part of Restore Purchases', () async {
+      final (c, service, _) = await _makeController();
+      var restored = 0;
+      c.attachPass(ValueNotifier(false), restore: () async => restored++);
+      await c.restore();
+      expect(service.restoreCalls, 1);
+      expect(restored, 1);
+    });
+
+    test('its transactions are left to RevenueCat', () async {
+      final (c, service, _) = await _makeController();
+      service.controller.add([
+        _purchase('com.ol1n.pass.lifetime.mirrorbooth',
+            PurchaseStatus.purchased,
+            pendingComplete: true),
+        _purchase('pass_lifetime', PurchaseStatus.purchased,
+            pendingComplete: true),
+      ]);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.completed, isEmpty);
+      expect(c.state.owned, isEmpty);
+    });
+
+    test('no app product is mistaken for a Pass product', () {
+      expect(
+          EntitlementController.isPassProduct(
+              'com.ol1n.pass.lifetime.mirrorbooth'),
+          isTrue);
+      expect(EntitlementController.isPassProduct('pass_lifetime'), isTrue);
+      for (final id in [
+        ...FilterCollection.storeProductIds,
+        _legacyArtId,
+        _legacyBundleId,
+      ]) {
+        expect(EntitlementController.isPassProduct(id), isFalse, reason: id);
+      }
+    });
+
+    test('store-page purchase with a Pass buys nothing', () async {
+      final (c, service, _) =
+          await _makeController(products: [_product(_artId)]);
+      c.attachPass(ValueNotifier(true));
+      service.promoted.add(_artId);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.bought, isEmpty);
+    });
+
+    testWidgets('builds without RevenueCat keys show no Pass button',
+        (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: PassButton()));
+      expect(find.text('OL1N PASS'), findsNothing);
     });
   });
 

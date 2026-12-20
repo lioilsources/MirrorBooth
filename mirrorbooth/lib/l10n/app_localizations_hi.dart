@@ -376,4 +376,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rateApp => 'ऐप को रेटिंग दें';
+
+  @override
+  String get allFilters => 'सभी फ़िल्टर';
 }

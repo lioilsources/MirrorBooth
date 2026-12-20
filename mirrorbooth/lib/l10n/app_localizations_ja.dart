@@ -368,4 +368,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rateApp => 'アプリを評価';
+
+  @override
+  String get allFilters => '全フィルター';
 }

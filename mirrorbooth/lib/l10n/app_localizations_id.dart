@@ -371,4 +371,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rateApp => 'Beri nilai aplikasi';
+
+  @override
+  String get allFilters => 'Semua filter';
 }

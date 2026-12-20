@@ -15,6 +15,7 @@ import 'features/video_call/room_entry_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'services/attribution_service.dart';
 import 'services/deep_link.dart';
+import 'services/pass_access.dart';
 import 'telemetry/telemetry_dictionary.dart';
 import 'telemetry/telemetry_setup.dart';
 
@@ -39,6 +40,8 @@ Future<void> main() async {
     store: PrefsTelemetryStore(prefs),
     meter: Telemetry.track,
   ));
+  // Ol1n Pass, when this build has the RevenueCat keys; never blocks start.
+  unawaited(PassAccess.init());
   runApp(ProviderScope(
     overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
     child: const MirrorBoothApp(),

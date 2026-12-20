@@ -111,5 +111,6 @@
   "a11ySettings": "Réglages",
   "statsToggle": "Statistiques d’utilisation anonymes",
   "statsToggleHint": "Aident à améliorer l’app. Uniquement les fonctions utilisées et leur durée, jamais vos photos ni rien qui vous identifie.",
-  "rateApp": "Noter l'app"
+  "rateApp": "Noter l'app",
+  "allFilters": "Tous les filtres"
 }
