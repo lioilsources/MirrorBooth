@@ -296,5 +296,9 @@
   "rateApp": "Rate the app",
   "@rateApp": {
     "description": "Settings row that opens the app page in the App Store or Google Play to rate it"
+  },
+  "allFilters": "All filters",
+  "@allFilters": {
+    "description": "Ol1n Pass paywall: title of the card that buys every paid filter collection of this app"
   }
 }

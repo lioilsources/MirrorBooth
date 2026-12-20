@@ -371,4 +371,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rateApp => 'Uygulamayı değerlendir';
+
+  @override
+  String get allFilters => 'Tüm filtreler';
 }

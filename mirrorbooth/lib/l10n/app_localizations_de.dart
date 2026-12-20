@@ -377,4 +377,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rateApp => 'App bewerten';
+
+  @override
+  String get allFilters => 'Alle Filter';
 }

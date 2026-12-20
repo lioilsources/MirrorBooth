@@ -40,6 +40,8 @@ categories below are the ones in use in November 2026.
 | Usage Data → **Product Interaction** | **No** | **No** | **Analytics** |
 | Diagnostics → **Performance Data** | **No** | **No** | **Analytics** |
 | Location → **Coarse Location** | **No** | **No** | **Analytics** |
+| Purchases → **Purchase History** (Ol1n Pass, RevenueCat) | **Yes** | **No** | **App Functionality** |
+| Identifiers → **User ID** (Ol1n Pass, random ID) | **Yes** | **No** | **App Functionality** |
 
 Why each:
 
@@ -53,18 +55,22 @@ Why each:
   `NSPrivacyCollectedDataTypeCoarseLocation` from both privacy manifests
   (`mirrorbooth/ios/Runner/PrivacyInfo.xcprivacy`,
   `mirrorbooth/macos/Runner/PrivacyInfo.xcprivacy`).
+- *Purchase History* and *User ID* (from the first build with Ol1n Pass,
+  i.e. one built with `RC_IOS_KEY`): RevenueCat receives a random Pass ID
+  and the app's purchase history to check whether the user owns Ol1n Pass.
 
 Not collected (leave unticked): Contact Info, Health & Fitness, Financial
 Info, Precise Location, Sensitive Info, Contacts, **User Content (photos,
 videos and audio never leave the device)**, Browsing History, Search
-History, Identifiers (no User ID and no Device ID: the session id is
-random, lives in memory and is never reused), Purchases (the purchase
-events say which collection was bought, not who bought it; the store's
-own purchase history is Apple's data), Other Usage Data, Crash Data,
+History, Device ID (the statistics' session id is random, lives in memory
+and is never reused), Other Usage Data, Crash Data,
 Other Diagnostic Data, Other Data.
 
-**Linked to the user: No**, for every type: no account, no identifier; two
-sessions cannot be connected to each other.
+**Linked to the user: No** for the statistics: no account and no
+identifier; two sessions cannot be connected to each other. **Yes** for the
+two Ol1n Pass types: the random Pass ID stays the same on the device and the
+purchase is stored under it, which Apple counts as linked. The Pass ID is
+not connected to the statistics.
 
 **Tracking: No.** Nothing is combined with other companies' data or shared
 with data brokers, and there is no advertising. No App Tracking
@@ -82,6 +88,8 @@ Transparency prompt is needed (`NSPrivacyTracking` is `false`).
   (which deletes the unsent ones on the device) and are deleted after 12
   months. Deletion requests are required only for apps with account
   creation.
+  The Ol1n Pass data at RevenueCat is deleted on request by e-mail
+  (`docs/privacy.html` says so).
 - Data types, all **Collected**, **not shared** (the developer's own server
   is not a third party):
 
@@ -95,8 +103,16 @@ Transparency prompt is needed (`NSPrivacyTracking` is `false`).
 country derived from the IP address by the collector. Drop that row if the
 country is turned off at the collector.
 
-Not collected: precise location, personal info, financial info (purchases
-are Play Billing's data, not ours), **photos and videos** (never uploaded),
+From the first build with **Ol1n Pass** (an AAB built with
+`RC_ANDROID_KEY`) also these two, both **Collected**, **not shared**
+(RevenueCat is a service provider), not ephemeral, **Required** (sent at
+every start), purpose **App functionality**:
+
+- Financial info → **Purchase history**
+- Personal info → **User IDs** (the random Pass ID)
+
+Not collected: precise location, other personal info, payment info (it is
+Play Billing's data, not ours), **photos and videos** (never uploaded),
 audio, files and docs, messages, contacts, calendar, web browsing, device
 or other IDs (the advertising ID is not used).
 

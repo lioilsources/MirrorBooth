@@ -57,10 +57,12 @@ jobs:
 
       - name: Build release AAB
         working-directory: mirrorbooth
-        run: flutter build appbundle --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
+        run: flutter build appbundle --release --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Build release APK
         working-directory: mirrorbooth
+        # No RC_ANDROID_KEY: this APK goes to Firebase testers, and Play
+        # Billing (Ol1n Pass) only works for installs from Play.
         run: flutter build apk --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Upload to GitHub Release

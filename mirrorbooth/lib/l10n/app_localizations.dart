@@ -788,6 +788,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate the app'**
   String get rateApp;
+
+  /// Ol1n Pass paywall: title of the card that buys every paid filter collection of this app
+  ///
+  /// In en, this message translates to:
+  /// **'All filters'**
+  String get allFilters;
 }
 
 class _AppLocalizationsDelegate

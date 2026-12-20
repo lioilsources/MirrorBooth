@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/mirror_filter.dart';
 import '../../core/set_ladder.dart';
+import '../../services/pass_access.dart';
 import '../../services/purchase_service.dart';
 
 // ── State ────────────────────────────────────────────────────────────────────
@@ -34,6 +35,10 @@ class EntitlementState {
   /// Last user-facing purchase error, null when none.
   final String? error;
 
+  /// The user owns Ol1n Pass, which unlocks every paid collection while it
+  /// lasts. Never stored in [owned]: a refunded Pass locks them again.
+  final bool hasPass;
+
   const EntitlementState({
     this.owned = const {},
     this.products = const {},
@@ -41,9 +46,11 @@ class EntitlementState {
     this.storeAvailable = false,
     this.purchasePending = false,
     this.error,
+    this.hasPass = false,
   });
 
-  bool owns(FilterCollection c) => !c.isPaid || owned.contains(c);
+  bool owns(FilterCollection c) =>
+      !c.isPaid || hasPass || owned.contains(c);
 
   /// Paid collections owned, the count the bundle tier is chosen by.
   int get ownedPaidCount => owned.where((c) => c.isPaid).length;
@@ -54,6 +61,7 @@ class EntitlementState {
   /// bundle. A tier the store did not return is skipped, so before the
   /// discounted products exist the full-price bundle is offered as before.
   ProductDetails? get bundle {
+    if (hasPass) return null;
     final ladder = [
       for (final tier in FilterCollection.bundleLadder)
         if (bundleTiers[tier.threshold] case final p?)
@@ -88,6 +96,7 @@ class EntitlementState {
     bool? purchasePending,
     String? error,
     bool clearError = false,
+    bool? hasPass,
   }) {
     return EntitlementState(
       owned: owned ?? this.owned,
@@ -96,6 +105,7 @@ class EntitlementState {
       storeAvailable: storeAvailable ?? this.storeAvailable,
       purchasePending: purchasePending ?? this.purchasePending,
       error: clearError ? null : (error ?? this.error),
+      hasPass: hasPass ?? this.hasPass,
     );
   }
 }
@@ -117,6 +127,9 @@ class EntitlementController extends StateNotifier<EntitlementState> {
   /// The purchase being measured (`purchase_*`) and its product.
   TelemetryFlow? _purchaseFlow;
   String? _purchaseProductId;
+
+  ValueListenable<bool>? _pass;
+  Future<void> Function()? _restorePass;
 
   EntitlementController(
     this._service,
@@ -212,14 +225,36 @@ class EntitlementController extends StateNotifier<EntitlementState> {
       return;
     }
     // Already owned: nothing to sell, the unlock listener still opens it.
-    if (FilterCollection.grantedBy(productId).every(state.owned.contains)) {
+    if (FilterCollection.grantedBy(productId).every(state.owns)) {
       return;
     }
     await _buyProduct(product, source: 'store_page');
   }
 
+  /// Ol1n Pass products share the store's purchase stream, but RevenueCat
+  /// finishes them; completing one here could lose it before it is recorded.
+  static bool isPassProduct(String productId) =>
+      productId.startsWith('com.ol1n.pass.') || productId.startsWith('pass_');
+
+  /// Makes [hasPass] a second way to own every paid collection, and
+  /// [restore] part of Restore Purchases.
+  void attachPass(ValueListenable<bool> hasPass,
+      {Future<void> Function()? restore}) {
+    _pass?.removeListener(_onPassChanged);
+    _pass = hasPass..addListener(_onPassChanged);
+    _restorePass = restore;
+    _onPassChanged();
+  }
+
+  void _onPassChanged() {
+    if (!mounted) return;
+    final has = _pass?.value ?? false;
+    if (has != state.hasPass) state = state.copyWith(hasPass: has);
+  }
+
   Future<void> _onPurchaseUpdates(List<PurchaseDetails> purchases) async {
     for (final purchase in purchases) {
+      if (isPassProduct(purchase.productID)) continue;
       _measure(purchase);
       switch (purchase.status) {
         case PurchaseStatus.pending:
@@ -294,6 +329,7 @@ class EntitlementController extends StateNotifier<EntitlementState> {
   }
 
   Future<void> buy(FilterCollection collection) async {
+    if (state.owns(collection)) return;
     final product = state.products[collection];
     if (product == null) return;
     await _buyProduct(product);
@@ -339,6 +375,11 @@ class EntitlementController extends StateNotifier<EntitlementState> {
     } catch (e) {
       Telemetry.errorShown('purchase_failed');
       state = state.copyWith(error: e.toString());
+    }
+    try {
+      await _restorePass?.call();
+    } catch (e) {
+      debugPrint('Pass restore failed: $e');
     } finally {
       // Restored items (if any) arrive via the stream; the call returning
       // just means the request was submitted.
@@ -352,6 +393,7 @@ class EntitlementController extends StateNotifier<EntitlementState> {
   void dispose() {
     _sub?.cancel();
     _promotedSub?.cancel();
+    _pass?.removeListener(_onPassChanged);
     super.dispose();
   }
 }
@@ -372,8 +414,8 @@ final purchaseServiceProvider = Provider<PurchaseService>(
 // subscription must survive screen rebuilds.
 final entitlementProvider =
     StateNotifierProvider<EntitlementController, EntitlementState>(
-  (ref) => EntitlementController(
+  (ref) => PassAccess.attach(EntitlementController(
     ref.watch(purchaseServiceProvider),
     ref.watch(sharedPreferencesProvider),
-  ),
+  )),
 );

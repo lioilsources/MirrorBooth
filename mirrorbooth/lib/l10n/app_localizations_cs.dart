@@ -375,4 +375,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get rateApp => 'Ohodnotit appku';
+
+  @override
+  String get allFilters => 'Všechny filtry';
 }

@@ -111,5 +111,6 @@
   "a11ySettings": "Ayarlar",
   "statsToggle": "Anonim kullanım istatistikleri",
   "statsToggleHint": "Uygulamayı geliştirmeye yardımcı olur. Yalnızca hangi özelliklerin ne kadar süre kullanıldığı; fotoğraflarınız veya sizi tanımlayan hiçbir şey asla.",
-  "rateApp": "Uygulamayı değerlendir"
+  "rateApp": "Uygulamayı değerlendir",
+  "allFilters": "Tüm filtreler"
 }

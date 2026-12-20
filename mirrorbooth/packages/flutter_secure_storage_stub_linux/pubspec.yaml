@@ -1,0 +1,22 @@
+name: flutter_secure_storage_linux
+description: >-
+  Empty stand-in for the linux half of flutter_secure_storage. ol1n_pass uses
+  secure storage on iOS only, and the real package would add a native library
+  (and on Linux a libsecret dependency) to the desktop builds.
+version: 3.0.3
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    implements: flutter_secure_storage
+    platforms:
+      linux:
+        dartPluginClass: FlutterSecureStorageLinux

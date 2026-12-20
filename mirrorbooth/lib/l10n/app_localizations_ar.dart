@@ -371,4 +371,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rateApp => 'قيّم التطبيق';
+
+  @override
+  String get allFilters => 'كل الفلاتر';
 }

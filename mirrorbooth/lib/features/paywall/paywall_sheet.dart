@@ -5,6 +5,7 @@ import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../core/mirror_filter.dart';
 import '../../l10n/l10n.dart';
+import '../../services/pass_access.dart';
 import '../../telemetry/telemetry_dictionary.dart';
 import 'entitlement_controller.dart';
 
@@ -213,6 +214,7 @@ class _PaywallSheet extends ConsumerWidget {
                         const TextStyle(color: Colors.redAccent, fontSize: 12),
                   ),
                 ),
+              const PassButton(),
               TextButton(
                 onPressed: state.purchasePending ? null : notifier.restore,
                 child: Text(

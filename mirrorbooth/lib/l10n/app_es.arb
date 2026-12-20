@@ -111,5 +111,6 @@
   "a11ySettings": "Ajustes",
   "statsToggle": "Estadísticas de uso anónimas",
   "statsToggleHint": "Ayudan a mejorar la app. Solo qué funciones se usan y durante cuánto tiempo, nunca tus fotos ni nada que te identifique.",
-  "rateApp": "Valorar la app"
+  "rateApp": "Valorar la app",
+  "allFilters": "Todos los filtros"
 }
