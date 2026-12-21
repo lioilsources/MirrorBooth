@@ -6,7 +6,7 @@ import '../l10n/app_localizations.dart';
 
 /// The app version this build reports; `test/telemetry_test.dart` keeps it
 /// equal to `version:` in `pubspec.yaml`.
-const kAppVersion = '2.5.0';
+const kAppVersion = '2.6.0';
 
 /// The app id in StoreMetrics `apps.yaml`.
 const kTelemetryApp = 'mirrorbooth';
