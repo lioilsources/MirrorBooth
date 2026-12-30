@@ -39,3 +39,4 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 lib/**/secrets.dart
+store/play/screenshots/localized/

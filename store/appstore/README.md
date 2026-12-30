@@ -21,6 +21,11 @@ and Flutter.
 | 4 | kaleido | mirror axis turned over a tilted head |
 | 5 | video | recording with the voice-effect names |
 
+`--play` renders the Google Play sets (phone 1080×1920, tablet 1600×2560) to
+`store/play/screenshots/localized/<Play locale>/`, also git-ignored. All 13 app
+languages are covered; Japanese, Korean, Arabic and Hindi use the macOS system
+fonts in `SCRIPT_FONTS` and need Pillow with raqm.
+
 Faces in `faces/` are fictional adults rendered by `generate_faces.py`. Never
 replace them with a real person without a signed release. Headlines live in
 `make_appstore_shots.py`; filter and voice-effect names come from the app's ARB
