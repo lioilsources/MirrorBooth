@@ -102,7 +102,7 @@ EN = {
     "left": "Left + Left",
     "right": "Right + Right",
     "live": "Your perfectly symmetric face, live",
-    "filters": "24 live filters",
+    "filters": "131 live filters",
     "kaleido": "Rotate the mirror, make a kaleidoscope",
     "video": "Record video with voice effects",
 }
@@ -112,7 +112,7 @@ PT = {
     "left": "Esquerdo + Esquerdo",
     "right": "Direito + Direito",
     "live": "Seu rosto perfeitamente simétrico, ao vivo",
-    "filters": "24 filtros ao vivo",
+    "filters": "131 filtros ao vivo",
     "kaleido": "Gire o espelho e crie um caleidoscópio",
     "video": "Grave vídeos com efeitos de voz",
 }
@@ -122,14 +122,14 @@ ES_MX = {
     "left": "Izquierda + Izquierda",
     "right": "Derecha + Derecha",
     "live": "Tu cara perfectamente simétrica, en vivo",
-    "filters": "24 filtros en vivo",
+    "filters": "131 filtros en vivo",
     "kaleido": "Gira el espejo y crea un caleidoscopio",
     "video": "Graba videos con efectos de voz",
 }
 ES_ES = dict(
     ES_MX,
     live="Tu cara perfectamente simétrica, en directo",
-    filters="24 filtros en directo",
+    filters="131 filtros en directo",
     video="Graba vídeos con efectos de voz",
 )
 FR = {
@@ -138,7 +138,7 @@ FR = {
     "left": "Gauche + Gauche",
     "right": "Droite + Droite",
     "live": "Votre visage parfaitement symétrique, en direct",
-    "filters": "24 filtres en direct",
+    "filters": "131 filtres en direct",
     "kaleido": "Tournez le miroir, créez un kaléidoscope",
     "video": "Filmez avec des effets de voix",
 }
@@ -149,7 +149,7 @@ CS = {
     "left": "Levá + levá",
     "right": "Pravá + pravá",
     "live": "Tvůj dokonale symetrický obličej, živě",
-    "filters": "24 živých filtrů",
+    "filters": "131 živých filtrů",
     "kaleido": "Otoč zrcadlo a vytvoř kaleidoskop",
     "video": "Natáčej video s hlasovými efekty",
 }
@@ -159,7 +159,7 @@ DE = {
     "left": "Links + Links",
     "right": "Rechts + Rechts",
     "live": "Dein perfekt symmetrisches Gesicht, live",
-    "filters": "24 Live-Filter",
+    "filters": "131 Live-Filter",
     "kaleido": "Dreh den Spiegel zum Kaleidoskop",
     "video": "Videos mit Stimmeffekten aufnehmen",
 }
@@ -169,7 +169,7 @@ IT = {
     "left": "Sinistra + Sinistra",
     "right": "Destra + Destra",
     "live": "Il tuo viso perfettamente simmetrico, dal vivo",
-    "filters": "24 filtri dal vivo",
+    "filters": "131 filtri dal vivo",
     "kaleido": "Ruota lo specchio e crea un caleidoscopio",
     "video": "Registra video con effetti vocali",
 }
@@ -179,7 +179,7 @@ TR = {
     "left": "Sol + Sol",
     "right": "Sağ + Sağ",
     "live": "Kusursuz simetrik yüzün, canlı",
-    "filters": "24 canlı filtre",
+    "filters": "131 canlı filtre",
     "kaleido": "Aynayı döndür, kaleydoskop yap",
     "video": "Ses efektleriyle video çek",
 }
@@ -189,7 +189,7 @@ JA = {
     "left": "左＋左",
     "right": "右＋右",
     "live": "完全に\u200b左右対称の\u200b顔をライブで",
-    "filters": "24種類の\u200bライブフィルター",
+    "filters": "131種類の\u200bライブフィルター",
     "kaleido": "ミラーを回して\u200b万華鏡に",
     "video": "ボイス効果つきで\u200b動画を撮影",
 }
@@ -199,7 +199,7 @@ KO = {
     "left": "왼쪽 + 왼쪽",
     "right": "오른쪽 + 오른쪽",
     "live": "완벽하게 대칭인 내 얼굴을 실시간으로",
-    "filters": "실시간 필터 24종",
+    "filters": "실시간 필터 131종",
     "kaleido": "거울을 돌리면 만화경 완성",
     "video": "음성 효과로 동영상 촬영",
 }
@@ -209,7 +209,7 @@ AR = {
     "left": "يسار ويسار",
     "right": "يمين ويمين",
     "live": "وجهك بتماثل تام، مباشرةً",
-    "filters": "٢٤ فلترًا مباشرًا",
+    "filters": "١٣١ فلترًا مباشرًا",
     "kaleido": "أدِر المرآة واصنع مشكالًا",
     "video": "سجّل فيديو بمؤثرات صوتية",
 }
@@ -219,7 +219,7 @@ HI = {
     "left": "बायाँ + बायाँ",
     "right": "दायाँ + दायाँ",
     "live": "आपका पूरी तरह सममित चेहरा, लाइव",
-    "filters": "24 लाइव फ़िल्टर",
+    "filters": "131 लाइव फ़िल्टर",
     "kaleido": "मिरर घुमाएँ, कैलाइडोस्कोप बनाएँ",
     "video": "वॉइस इफ़ेक्ट के साथ वीडियो बनाएँ",
 }
@@ -229,7 +229,7 @@ ID = {
     "left": "Kiri + Kiri",
     "right": "Kanan + Kanan",
     "live": "Wajahmu yang simetris sempurna, langsung",
-    "filters": "24 filter langsung",
+    "filters": "131 filter langsung",
     "kaleido": "Putar cermin, jadikan kaleidoskop",
     "video": "Rekam video dengan efek suara",
 }
