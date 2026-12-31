@@ -350,8 +350,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You already own $count collections, we\'ve credited them',
-      one: 'You already own 1 collection, we\'ve credited it',
+      other: '購入済みのコレクション$count個分を差し引きました',
     );
     return '$_temp0';
   }

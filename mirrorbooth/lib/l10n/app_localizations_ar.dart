@@ -353,8 +353,11 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You already own $count collections, we\'ve credited them',
-      one: 'You already own 1 collection, we\'ve credited it',
+      other: 'لديك $count مجموعة بالفعل، وقد خصمناها',
+      many: 'لديك $count مجموعة بالفعل، وقد خصمناها',
+      few: 'لديك $count مجموعات بالفعل، وقد خصمناها',
+      two: 'لديك مجموعتان بالفعل، وقد خصمناهما',
+      one: 'لديك مجموعة واحدة بالفعل، وقد خصمناها',
     );
     return '$_temp0';
   }

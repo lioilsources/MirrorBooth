@@ -353,8 +353,7 @@ class AppLocalizationsId extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'You already own $count collections, we\'ve credited them',
-      one: 'You already own 1 collection, we\'ve credited it',
+      other: 'Kamu sudah punya $count koleksi, harganya sudah kami potong',
     );
     return '$_temp0';
   }

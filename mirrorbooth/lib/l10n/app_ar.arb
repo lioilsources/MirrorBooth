@@ -107,7 +107,7 @@
   "a11yClose": "إغلاق",
   "a11yToggleLog": "إظهار السجل أو إخفاؤه",
   "unlockAllFor": "كل الفلاتر مقابل {price}",
-  "bundleCredited": "{count, plural, =1{You already own 1 collection, we've credited it} other{You already own {count} collections, we've credited them}}",
+  "bundleCredited": "{count, plural, =1{لديك مجموعة واحدة بالفعل، وقد خصمناها} =2{لديك مجموعتان بالفعل، وقد خصمناهما} few{لديك {count} مجموعات بالفعل، وقد خصمناها} many{لديك {count} مجموعة بالفعل، وقد خصمناها} other{لديك {count} مجموعة بالفعل، وقد خصمناها}}",
   "a11ySettings": "الإعدادات",
   "statsToggle": "إحصاءات استخدام مجهولة",
   "statsToggleHint": "تساعد على تحسين التطبيق. فقط الميزات المستخدمة ومدة استخدامها، ولا تشمل صورك أو أي شيء يحدد هويتك أبدًا.",

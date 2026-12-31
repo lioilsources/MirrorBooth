@@ -47,7 +47,7 @@ is created again in the A+B organization account:
 | Full description | 4000 | see below |
 | App category | — | **Photography** |
 | Tags (up to 5) | — | Photography, Selfie camera, Photo filters, Video editor, Entertainment — pick whichever of these Play offers |
-| Contact email | — | `oldrich.vorechovsky.jr@gmail.com` |
+| Contact email | — | `business@olin.now` |
 | Website | — | `https://lioilsources.github.io/MirrorBooth/` |
 | Privacy policy | — | `https://lioilsources.github.io/MirrorBooth/privacy.html` |
 
