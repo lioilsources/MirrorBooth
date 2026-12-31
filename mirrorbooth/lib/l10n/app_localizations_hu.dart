@@ -96,6 +96,48 @@ class AppLocalizationsHu extends AppLocalizations {
   String get collectionFantasy => 'Fantasy';
 
   @override
+  String get collectionPacks => 'Csomagok';
+
+  @override
+  String get packMosaic => 'Mozaik';
+
+  @override
+  String get packHalftone => 'Raszter';
+
+  @override
+  String get packSketch => 'Vázlat';
+
+  @override
+  String get packOptics => 'Optika';
+
+  @override
+  String get packKaleido => 'Kaleido';
+
+  @override
+  String get packTiles => 'Csempék';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Arc';
+
+  @override
+  String get packLayers => 'Rétegek';
+
+  @override
+  String get packPaint => 'Festés';
+
+  @override
+  String get packColor => 'Szín';
+
+  @override
+  String get packLight => 'Fény';
+
+  @override
   String get audioEffectNone => 'Normál';
 
   @override
@@ -307,4 +349,31 @@ class AppLocalizationsHu extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Minden szűrő: $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Már birtokolsz $count gyűjteményt, jóváírtuk őket',
+      one: 'Már birtokolsz 1 gyűjteményt, jóváírtuk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Beállítások';
+
+  @override
+  String get statsToggle => 'Anonim használati statisztika';
+
+  @override
+  String get statsToggleHint =>
+      'Segít az alkalmazás fejlesztésében. Csak az látszik, mely funkciókat használod és mennyi ideig, a fotóid vagy bármi, ami azonosít, soha.';
+
+  @override
+  String get rateApp => 'Értékeld az appot';
+
+  @override
+  String get allFilters => 'Összes szűrő';
 }

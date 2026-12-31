@@ -96,6 +96,48 @@ class AppLocalizationsHe extends AppLocalizations {
   String get collectionFantasy => 'פנטזיה';
 
   @override
+  String get collectionPacks => 'חבילות';
+
+  @override
+  String get packMosaic => 'פסיפס';
+
+  @override
+  String get packHalftone => 'חצי גוון';
+
+  @override
+  String get packSketch => 'סקיצה';
+
+  @override
+  String get packOptics => 'אופטיקה';
+
+  @override
+  String get packKaleido => 'קליידו';
+
+  @override
+  String get packTiles => 'אריחים';
+
+  @override
+  String get packGlitch => 'גליץ\'';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'פנים';
+
+  @override
+  String get packLayers => 'שכבות';
+
+  @override
+  String get packPaint => 'צבע שמן';
+
+  @override
+  String get packColor => 'צבע';
+
+  @override
+  String get packLight => 'אור';
+
+  @override
   String get audioEffectNone => 'רגיל';
 
   @override
@@ -303,4 +345,31 @@ class AppLocalizationsHe extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'כל המסננים ב-$price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'כבר יש לך $count אוספים, זיכינו אותך עליהם',
+      one: 'כבר יש לך אוסף אחד, זיכינו אותך עליו',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'הגדרות';
+
+  @override
+  String get statsToggle => 'סטטיסטיקת שימוש אנונימית';
+
+  @override
+  String get statsToggleHint =>
+      'עוזר לשפר את האפליקציה. רק באילו תכונות משתמשים ולכמה זמן, אף פעם לא התמונות שלך או משהו שמזהה אותך.';
+
+  @override
+  String get rateApp => 'דרג את האפליקציה';
+
+  @override
+  String get allFilters => 'כל המסננים';
 }

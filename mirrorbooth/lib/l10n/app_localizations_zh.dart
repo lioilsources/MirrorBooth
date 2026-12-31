@@ -96,6 +96,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get collectionFantasy => '奇幻';
 
   @override
+  String get collectionPacks => '滤镜包';
+
+  @override
+  String get packMosaic => '马赛克';
+
+  @override
+  String get packHalftone => '半色调';
+
+  @override
+  String get packSketch => '素描';
+
+  @override
+  String get packOptics => '光学';
+
+  @override
+  String get packKaleido => '万花筒';
+
+  @override
+  String get packTiles => '拼贴';
+
+  @override
+  String get packGlitch => '故障';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => '面部';
+
+  @override
+  String get packLayers => '图层';
+
+  @override
+  String get packPaint => '绘画';
+
+  @override
+  String get packColor => '色彩';
+
+  @override
+  String get packLight => '光效';
+
+  @override
   String get audioEffectNone => '原声';
 
   @override
@@ -302,6 +344,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String unlockAllFor(String price) {
     return '$price 解锁全部滤镜';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '你已拥有 $count 个合集，已为你抵扣',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => '设置';
+
+  @override
+  String get statsToggle => '匿名使用统计';
+
+  @override
+  String get statsToggleHint => '帮助改进应用。仅记录使用了哪些功能以及使用时长，绝不涉及你的照片或任何可识别你身份的信息。';
+
+  @override
+  String get rateApp => '给应用评分';
+
+  @override
+  String get allFilters => '所有滤镜';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -394,6 +461,48 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get collectionFantasy => '奇幻';
+
+  @override
+  String get collectionPacks => '濾鏡包';
+
+  @override
+  String get packMosaic => '馬賽克';
+
+  @override
+  String get packHalftone => '半色調';
+
+  @override
+  String get packSketch => '素描';
+
+  @override
+  String get packOptics => '光學';
+
+  @override
+  String get packKaleido => '萬花筒';
+
+  @override
+  String get packTiles => '拼貼';
+
+  @override
+  String get packGlitch => '故障';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => '臉部';
+
+  @override
+  String get packLayers => '圖層';
+
+  @override
+  String get packPaint => '繪畫';
+
+  @override
+  String get packColor => '色彩';
+
+  @override
+  String get packLight => '光效';
 
   @override
   String get audioEffectNone => '原聲';
@@ -602,4 +711,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String unlockAllFor(String price) {
     return '以 $price 解鎖全部濾鏡';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '你已擁有 $count 個合集，已為你抵扣',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => '設定';
+
+  @override
+  String get statsToggle => '匿名使用統計';
+
+  @override
+  String get statsToggleHint =>
+      '協助改進應用程式。僅記錄使用了哪些功能以及使用時長，絕不涉及你的照片或任何可識別你身分的資訊。';
+
+  @override
+  String get rateApp => '為應用程式評分';
+
+  @override
+  String get allFilters => '所有濾鏡';
 }

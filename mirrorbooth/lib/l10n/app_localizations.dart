@@ -119,8 +119,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -128,9 +127,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -355,6 +352,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fantasy'**
   String get collectionFantasy;
+
+  /// Tab holding the paid filter packs (shown uppercased)
+  ///
+  /// In en, this message translates to:
+  /// **'Packs'**
+  String get collectionPacks;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Mosaic'**
+  String get packMosaic;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Halftone'**
+  String get packHalftone;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Sketch'**
+  String get packSketch;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Optics'**
+  String get packOptics;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleido'**
+  String get packKaleido;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles'**
+  String get packTiles;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Glitch'**
+  String get packGlitch;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'VHS'**
+  String get packVhs;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Face'**
+  String get packFace;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get packLayers;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Paint'**
+  String get packPaint;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get packColor;
+
+  /// Filter pack name (chip under the Packs tab)
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get packLight;
 
   /// Audio effect chip: original sound
   ///
@@ -739,6 +820,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All filters for {price}'**
   String unlockAllFor(String price);
+
+  /// Paywall: under a discounted 'All filters' price, the collections already bought were subtracted from it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You already own 1 collection, we\'ve credited it} other{You already own {count} collections, we\'ve credited them}}'**
+  String bundleCredited(int count);
+
+  /// Screen-reader label of the settings button (shown only in builds that collect anonymous statistics)
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get a11ySettings;
+
+  /// Settings switch that turns anonymous usage statistics on or off
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous usage statistics'**
+  String get statsToggle;
+
+  /// Explanation under the anonymous statistics switch
+  ///
+  /// In en, this message translates to:
+  /// **'Helps improve the app. Only which features are used and how long, never your photos or anything that identifies you.'**
+  String get statsToggleHint;
+
+  /// Settings row that opens the app page in the App Store or Google Play to rate it
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app'**
+  String get rateApp;
+
+  /// Ol1n Pass paywall: title of the card that buys every paid filter collection of this app
+  ///
+  /// In en, this message translates to:
+  /// **'All filters'**
+  String get allFilters;
 }
 
 class _AppLocalizationsDelegate

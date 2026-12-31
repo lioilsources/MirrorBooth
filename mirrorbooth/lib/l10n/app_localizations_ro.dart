@@ -96,6 +96,48 @@ class AppLocalizationsRo extends AppLocalizations {
   String get collectionFantasy => 'Fantasy';
 
   @override
+  String get collectionPacks => 'Pachete';
+
+  @override
+  String get packMosaic => 'Mozaic';
+
+  @override
+  String get packHalftone => 'Semiton';
+
+  @override
+  String get packSketch => 'Schiță';
+
+  @override
+  String get packOptics => 'Optică';
+
+  @override
+  String get packKaleido => 'Caleido';
+
+  @override
+  String get packTiles => 'Plăci';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Față';
+
+  @override
+  String get packLayers => 'Straturi';
+
+  @override
+  String get packPaint => 'Pictură';
+
+  @override
+  String get packColor => 'Culoare';
+
+  @override
+  String get packLight => 'Lumină';
+
+  @override
   String get audioEffectNone => 'Normal';
 
   @override
@@ -310,4 +352,32 @@ class AppLocalizationsRo extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Toate filtrele cu $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ai deja $count de colecții, le-am scăzut',
+      few: 'Ai deja $count colecții, le-am scăzut',
+      one: 'Ai deja 1 colecție, am scăzut-o',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Setări';
+
+  @override
+  String get statsToggle => 'Statistici anonime de utilizare';
+
+  @override
+  String get statsToggleHint =>
+      'Ajută la îmbunătățirea aplicației. Doar ce funcții se folosesc și cât timp, niciodată pozele tale sau ceva ce te identifică.';
+
+  @override
+  String get rateApp => 'Evaluează aplicația';
+
+  @override
+  String get allFilters => 'Toate filtrele';
 }

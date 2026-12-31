@@ -96,6 +96,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String get collectionFantasy => 'خيال';
 
   @override
+  String get collectionPacks => 'الحزم';
+
+  @override
+  String get packMosaic => 'فسيفساء';
+
+  @override
+  String get packHalftone => 'نقاط';
+
+  @override
+  String get packSketch => 'رسم';
+
+  @override
+  String get packOptics => 'بصريات';
+
+  @override
+  String get packKaleido => 'كاليدو';
+
+  @override
+  String get packTiles => 'بلاط';
+
+  @override
+  String get packGlitch => 'غليتش';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'وجه';
+
+  @override
+  String get packLayers => 'طبقات';
+
+  @override
+  String get packPaint => 'رسم زيتي';
+
+  @override
+  String get packColor => 'ألوان';
+
+  @override
+  String get packLight => 'ضوء';
+
+  @override
   String get audioEffectNone => 'عادي';
 
   @override
@@ -305,4 +347,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'كل الفلاتر مقابل $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لديك $count مجموعة بالفعل، وقد خصمناها',
+      many: 'لديك $count مجموعة بالفعل، وقد خصمناها',
+      few: 'لديك $count مجموعات بالفعل، وقد خصمناها',
+      two: 'لديك مجموعتان بالفعل، وقد خصمناهما',
+      one: 'لديك مجموعة واحدة بالفعل، وقد خصمناها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'الإعدادات';
+
+  @override
+  String get statsToggle => 'إحصاءات استخدام مجهولة';
+
+  @override
+  String get statsToggleHint =>
+      'تساعد على تحسين التطبيق. فقط الميزات المستخدمة ومدة استخدامها، ولا تشمل صورك أو أي شيء يحدد هويتك أبدًا.';
+
+  @override
+  String get rateApp => 'قيّم التطبيق';
+
+  @override
+  String get allFilters => 'كل الفلاتر';
 }

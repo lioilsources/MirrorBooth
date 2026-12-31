@@ -96,6 +96,48 @@ class AppLocalizationsTe extends AppLocalizations {
   String get collectionFantasy => 'ఫాంటసీ';
 
   @override
+  String get collectionPacks => 'ప్యాక్‌లు';
+
+  @override
+  String get packMosaic => 'మొజాయిక్';
+
+  @override
+  String get packHalftone => 'హాఫ్‌టోన్';
+
+  @override
+  String get packSketch => 'స్కెచ్';
+
+  @override
+  String get packOptics => 'ఆప్టిక్స్';
+
+  @override
+  String get packKaleido => 'కాలిడో';
+
+  @override
+  String get packTiles => 'టైల్స్';
+
+  @override
+  String get packGlitch => 'గ్లిచ్';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'ముఖం';
+
+  @override
+  String get packLayers => 'లేయర్లు';
+
+  @override
+  String get packPaint => 'పెయింట్';
+
+  @override
+  String get packColor => 'రంగు';
+
+  @override
+  String get packLight => 'కాంతి';
+
+  @override
   String get audioEffectNone => 'సాధారణం';
 
   @override
@@ -308,4 +350,31 @@ class AppLocalizationsTe extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'అన్ని ఫిల్టర్‌లు $priceకు';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'మీకు ఇప్పటికే $count కలెక్షన్లు ఉన్నాయి, వాటిని జమ చేసాము',
+      one: 'మీకు ఇప్పటికే 1 కలెక్షన్ ఉంది, దానిని జమ చేసాము',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'సెట్టింగ్‌లు';
+
+  @override
+  String get statsToggle => 'అజ్ఞాత వినియోగ గణాంకాలు';
+
+  @override
+  String get statsToggleHint =>
+      'యాప్‌ను మెరుగుపరచడంలో సహాయపడుతుంది. ఏ ఫీచర్లు ఎంత సేపు వాడతారో మాత్రమే, మీ ఫోటోలు లేదా మిమ్మల్ని గుర్తించేది ఏదీ కాదు.';
+
+  @override
+  String get rateApp => 'యాప్‌కు రేటింగ్ ఇవ్వండి';
+
+  @override
+  String get allFilters => 'అన్ని ఫిల్టర్‌లు';
 }

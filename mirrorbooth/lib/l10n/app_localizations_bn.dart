@@ -96,6 +96,48 @@ class AppLocalizationsBn extends AppLocalizations {
   String get collectionFantasy => 'ফ্যান্টাসি';
 
   @override
+  String get collectionPacks => 'প্যাক';
+
+  @override
+  String get packMosaic => 'মোজাইক';
+
+  @override
+  String get packHalftone => 'হাফটোন';
+
+  @override
+  String get packSketch => 'স্কেচ';
+
+  @override
+  String get packOptics => 'অপটিক্স';
+
+  @override
+  String get packKaleido => 'ক্যালাইডো';
+
+  @override
+  String get packTiles => 'টাইলস';
+
+  @override
+  String get packGlitch => 'গ্লিচ';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'মুখ';
+
+  @override
+  String get packLayers => 'লেয়ার';
+
+  @override
+  String get packPaint => 'রং-তুলি';
+
+  @override
+  String get packColor => 'রঙ';
+
+  @override
+  String get packLight => 'আলো';
+
+  @override
   String get audioEffectNone => 'সাধারণ';
 
   @override
@@ -305,4 +347,31 @@ class AppLocalizationsBn extends AppLocalizations {
   String unlockAllFor(String price) {
     return '$price-এ সব ফিল্টার';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'তোমার ইতিমধ্যে $countটি কালেকশন আছে, আমরা সেগুলো হিসাবে ধরেছি',
+      one: 'তোমার ইতিমধ্যে ১টি কালেকশন আছে, আমরা সেটি হিসাবে ধরেছি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'সেটিংস';
+
+  @override
+  String get statsToggle => 'বেনামি ব্যবহারের পরিসংখ্যান';
+
+  @override
+  String get statsToggleHint =>
+      'অ্যাপ উন্নত করতে সাহায্য করে। শুধু কোন ফিচার কতক্ষণ ব্যবহার হয়, তোমার ছবি বা পরিচয় প্রকাশ পায় এমন কিছু কখনও নয়।';
+
+  @override
+  String get rateApp => 'অ্যাপটি রেট করুন';
+
+  @override
+  String get allFilters => 'সব ফিল্টার';
 }

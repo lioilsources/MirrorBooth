@@ -27,6 +27,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Same pin as ci.yml: newer stable needs Gradle 9.3.1 (we are on 8.14).
+          flutter-version: '3.50.x'
           channel: stable
           cache: true
 
@@ -55,11 +57,13 @@ jobs:
 
       - name: Build release AAB
         working-directory: mirrorbooth
-        run: flutter build appbundle --release
+        run: flutter build appbundle --release --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Build release APK
         working-directory: mirrorbooth
-        run: flutter build apk --release
+        # No RC_ANDROID_KEY: this APK goes to Firebase testers, and Play
+        # Billing (Ol1n Pass) only works for installs from Play.
+        run: flutter build apk --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Upload to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')

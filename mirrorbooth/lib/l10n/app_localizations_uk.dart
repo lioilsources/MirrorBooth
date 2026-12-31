@@ -96,6 +96,48 @@ class AppLocalizationsUk extends AppLocalizations {
   String get collectionFantasy => 'Фентезі';
 
   @override
+  String get collectionPacks => 'Набори';
+
+  @override
+  String get packMosaic => 'Мозаїка';
+
+  @override
+  String get packHalftone => 'Растр';
+
+  @override
+  String get packSketch => 'Ескіз';
+
+  @override
+  String get packOptics => 'Оптика';
+
+  @override
+  String get packKaleido => 'Калейдо';
+
+  @override
+  String get packTiles => 'Плитки';
+
+  @override
+  String get packGlitch => 'Глітч';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Обличчя';
+
+  @override
+  String get packLayers => 'Шари';
+
+  @override
+  String get packPaint => 'Живопис';
+
+  @override
+  String get packColor => 'Колір';
+
+  @override
+  String get packLight => 'Світло';
+
+  @override
   String get audioEffectNone => 'Звичайний';
 
   @override
@@ -306,4 +348,33 @@ class AppLocalizationsUk extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Усі фільтри за $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'У вас уже є $count колекції, ми їх зарахували',
+      many: 'У вас уже є $count колекцій, ми їх зарахували',
+      few: 'У вас уже є $count колекції, ми їх зарахували',
+      one: 'У вас уже є $count колекція, ми її зарахували',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Налаштування';
+
+  @override
+  String get statsToggle => 'Анонімна статистика використання';
+
+  @override
+  String get statsToggleHint =>
+      'Допомагає покращувати застосунок. Лише які функції використовуються і як довго, ніколи ваші фото чи щось, що вас ідентифікує.';
+
+  @override
+  String get rateApp => 'Оцінити застосунок';
+
+  @override
+  String get allFilters => 'Усі фільтри';
 }

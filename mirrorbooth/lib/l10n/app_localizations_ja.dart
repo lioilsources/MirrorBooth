@@ -96,6 +96,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String get collectionFantasy => 'ファンタジー';
 
   @override
+  String get collectionPacks => 'パック';
+
+  @override
+  String get packMosaic => 'モザイク';
+
+  @override
+  String get packHalftone => '網点';
+
+  @override
+  String get packSketch => 'スケッチ';
+
+  @override
+  String get packOptics => '光学';
+
+  @override
+  String get packKaleido => '万華鏡';
+
+  @override
+  String get packTiles => 'タイル';
+
+  @override
+  String get packGlitch => 'グリッチ';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => '顔';
+
+  @override
+  String get packLayers => 'レイヤー';
+
+  @override
+  String get packPaint => 'ペイント';
+
+  @override
+  String get packColor => 'カラー';
+
+  @override
+  String get packLight => 'ライト';
+
+  @override
   String get audioEffectNone => 'ノーマル';
 
   @override
@@ -302,4 +344,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String unlockAllFor(String price) {
     return '全フィルター $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '購入済みのコレクション$count個分を差し引きました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => '設定';
+
+  @override
+  String get statsToggle => '匿名の利用統計';
+
+  @override
+  String get statsToggleHint =>
+      'アプリの改善に役立ちます。どの機能をどれくらい使ったかだけで、写真やあなたを特定する情報は一切含みません。';
+
+  @override
+  String get rateApp => 'アプリを評価';
+
+  @override
+  String get allFilters => '全フィルター';
 }

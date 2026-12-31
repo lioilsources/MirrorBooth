@@ -96,6 +96,48 @@ class AppLocalizationsId extends AppLocalizations {
   String get collectionFantasy => 'Fantasi';
 
   @override
+  String get collectionPacks => 'Paket';
+
+  @override
+  String get packMosaic => 'Mozaik';
+
+  @override
+  String get packHalftone => 'Raster';
+
+  @override
+  String get packSketch => 'Sketsa';
+
+  @override
+  String get packOptics => 'Optik';
+
+  @override
+  String get packKaleido => 'Kaleido';
+
+  @override
+  String get packTiles => 'Ubin';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Wajah';
+
+  @override
+  String get packLayers => 'Lapisan';
+
+  @override
+  String get packPaint => 'Lukisan';
+
+  @override
+  String get packColor => 'Warna';
+
+  @override
+  String get packLight => 'Cahaya';
+
+  @override
   String get audioEffectNone => 'Normal';
 
   @override
@@ -305,4 +347,30 @@ class AppLocalizationsId extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Semua filter seharga $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kamu sudah punya $count koleksi, harganya sudah kami potong',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Pengaturan';
+
+  @override
+  String get statsToggle => 'Statistik penggunaan anonim';
+
+  @override
+  String get statsToggleHint =>
+      'Membantu meningkatkan aplikasi. Hanya fitur mana yang dipakai dan berapa lama, tidak pernah foto Anda atau apa pun yang mengidentifikasi Anda.';
+
+  @override
+  String get rateApp => 'Beri nilai aplikasi';
+
+  @override
+  String get allFilters => 'Semua filter';
 }

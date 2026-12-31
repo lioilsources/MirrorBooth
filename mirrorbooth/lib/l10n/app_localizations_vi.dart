@@ -96,6 +96,48 @@ class AppLocalizationsVi extends AppLocalizations {
   String get collectionFantasy => 'Kỳ ảo';
 
   @override
+  String get collectionPacks => 'Gói';
+
+  @override
+  String get packMosaic => 'Khảm';
+
+  @override
+  String get packHalftone => 'Bán sắc';
+
+  @override
+  String get packSketch => 'Phác họa';
+
+  @override
+  String get packOptics => 'Quang học';
+
+  @override
+  String get packKaleido => 'Vạn hoa';
+
+  @override
+  String get packTiles => 'Ô gạch';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Khuôn mặt';
+
+  @override
+  String get packLayers => 'Lớp';
+
+  @override
+  String get packPaint => 'Sơn';
+
+  @override
+  String get packColor => 'Màu sắc';
+
+  @override
+  String get packLight => 'Ánh sáng';
+
+  @override
   String get audioEffectNone => 'Bình thường';
 
   @override
@@ -305,4 +347,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Tất cả bộ lọc với giá $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bạn đã sở hữu $count bộ sưu tập, chúng tôi đã trừ vào giá',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Cài đặt';
+
+  @override
+  String get statsToggle => 'Thống kê sử dụng ẩn danh';
+
+  @override
+  String get statsToggleHint =>
+      'Giúp cải thiện ứng dụng. Chỉ ghi lại tính năng nào được dùng và dùng bao lâu, không bao giờ có ảnh của bạn hay bất cứ thông tin nào nhận dạng bạn.';
+
+  @override
+  String get rateApp => 'Đánh giá ứng dụng';
+
+  @override
+  String get allFilters => 'Tất cả bộ lọc';
 }

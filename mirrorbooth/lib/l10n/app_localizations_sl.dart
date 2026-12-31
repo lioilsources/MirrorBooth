@@ -96,6 +96,48 @@ class AppLocalizationsSl extends AppLocalizations {
   String get collectionFantasy => 'Fantazija';
 
   @override
+  String get collectionPacks => 'Paketi';
+
+  @override
+  String get packMosaic => 'Mozaik';
+
+  @override
+  String get packHalftone => 'Raster';
+
+  @override
+  String get packSketch => 'Skica';
+
+  @override
+  String get packOptics => 'Optika';
+
+  @override
+  String get packKaleido => 'Kaleido';
+
+  @override
+  String get packTiles => 'Ploščice';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Obraz';
+
+  @override
+  String get packLayers => 'Plasti';
+
+  @override
+  String get packPaint => 'Slikanje';
+
+  @override
+  String get packColor => 'Barva';
+
+  @override
+  String get packLight => 'Svetloba';
+
+  @override
   String get audioEffectNone => 'Običajno';
 
   @override
@@ -308,4 +350,33 @@ class AppLocalizationsSl extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Vsi filtri za $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Že imaš $count zbirk, upoštevali smo jih',
+      few: 'Že imaš $count zbirke, upoštevali smo jih',
+      two: 'Že imaš $count zbirki, upoštevali smo ju',
+      one: 'Že imaš $count zbirko, upoštevali smo jo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Nastavitve';
+
+  @override
+  String get statsToggle => 'Anonimna statistika uporabe';
+
+  @override
+  String get statsToggleHint =>
+      'Pomaga izboljšati aplikacijo. Samo katere funkcije se uporabljajo in kako dolgo, nikoli tvoje fotografije ali karkoli, kar te identificira.';
+
+  @override
+  String get rateApp => 'Oceni aplikacijo';
+
+  @override
+  String get allFilters => 'Vsi filtri';
 }

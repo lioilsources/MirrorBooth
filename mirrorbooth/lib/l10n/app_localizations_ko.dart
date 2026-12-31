@@ -96,6 +96,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collectionFantasy => '판타지';
 
   @override
+  String get collectionPacks => '팩';
+
+  @override
+  String get packMosaic => '모자이크';
+
+  @override
+  String get packHalftone => '하프톤';
+
+  @override
+  String get packSketch => '스케치';
+
+  @override
+  String get packOptics => '광학';
+
+  @override
+  String get packKaleido => '만화경';
+
+  @override
+  String get packTiles => '타일';
+
+  @override
+  String get packGlitch => '글리치';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => '얼굴';
+
+  @override
+  String get packLayers => '레이어';
+
+  @override
+  String get packPaint => '페인트';
+
+  @override
+  String get packColor => '컬러';
+
+  @override
+  String get packLight => '빛';
+
+  @override
   String get audioEffectNone => '기본';
 
   @override
@@ -302,4 +344,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String unlockAllFor(String price) {
     return '모든 필터 $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이미 보유한 컬렉션 $count개를 가격에서 차감했습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => '설정';
+
+  @override
+  String get statsToggle => '익명 사용 통계';
+
+  @override
+  String get statsToggleHint =>
+      '앱 개선에 도움이 됩니다. 어떤 기능을 얼마나 사용했는지만 보내며, 사진이나 사용자를 식별하는 정보는 절대 포함하지 않습니다.';
+
+  @override
+  String get rateApp => '앱 평가하기';
+
+  @override
+  String get allFilters => '모든 필터';
 }

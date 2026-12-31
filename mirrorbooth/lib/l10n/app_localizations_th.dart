@@ -96,6 +96,48 @@ class AppLocalizationsTh extends AppLocalizations {
   String get collectionFantasy => 'แฟนตาซี';
 
   @override
+  String get collectionPacks => 'แพ็ก';
+
+  @override
+  String get packMosaic => 'โมเสก';
+
+  @override
+  String get packHalftone => 'ฮาล์ฟโทน';
+
+  @override
+  String get packSketch => 'สเก็ตช์';
+
+  @override
+  String get packOptics => 'ออปติก';
+
+  @override
+  String get packKaleido => 'คาไลโด';
+
+  @override
+  String get packTiles => 'กระเบื้อง';
+
+  @override
+  String get packGlitch => 'กลิตช์';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'ใบหน้า';
+
+  @override
+  String get packLayers => 'เลเยอร์';
+
+  @override
+  String get packPaint => 'สีวาด';
+
+  @override
+  String get packColor => 'สี';
+
+  @override
+  String get packLight => 'แสง';
+
+  @override
   String get audioEffectNone => 'ปกติ';
 
   @override
@@ -304,4 +346,30 @@ class AppLocalizationsTh extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'ฟิลเตอร์ทั้งหมดในราคา $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'คุณมี $count คอลเลกชันอยู่แล้ว เราหักให้แล้ว',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'การตั้งค่า';
+
+  @override
+  String get statsToggle => 'สถิติการใช้งานแบบไม่ระบุตัวตน';
+
+  @override
+  String get statsToggleHint =>
+      'ช่วยปรับปรุงแอป เก็บเฉพาะว่าใช้ฟีเจอร์ใดนานแค่ไหน ไม่เก็บรูปภาพหรืออะไรที่ระบุตัวตนคุณ';
+
+  @override
+  String get rateApp => 'ให้คะแนนแอป';
+
+  @override
+  String get allFilters => 'ฟิลเตอร์ทั้งหมด';
 }

@@ -96,6 +96,48 @@ class AppLocalizationsTr extends AppLocalizations {
   String get collectionFantasy => 'Fantastik';
 
   @override
+  String get collectionPacks => 'Paketler';
+
+  @override
+  String get packMosaic => 'Mozaik';
+
+  @override
+  String get packHalftone => 'Raster';
+
+  @override
+  String get packSketch => 'Eskiz';
+
+  @override
+  String get packOptics => 'Optik';
+
+  @override
+  String get packKaleido => 'Kaleydo';
+
+  @override
+  String get packTiles => 'Fayans';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Yüz';
+
+  @override
+  String get packLayers => 'Katmanlar';
+
+  @override
+  String get packPaint => 'Boya';
+
+  @override
+  String get packColor => 'Renk';
+
+  @override
+  String get packLight => 'Işık';
+
+  @override
   String get audioEffectNone => 'Normal';
 
   @override
@@ -305,4 +347,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Tüm filtreler $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zaten $count koleksiyonun var, fiyattan düştük',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Ayarlar';
+
+  @override
+  String get statsToggle => 'Anonim kullanım istatistikleri';
+
+  @override
+  String get statsToggleHint =>
+      'Uygulamayı geliştirmeye yardımcı olur. Yalnızca hangi özelliklerin ne kadar süre kullanıldığı; fotoğraflarınız veya sizi tanımlayan hiçbir şey asla.';
+
+  @override
+  String get rateApp => 'Uygulamayı değerlendir';
+
+  @override
+  String get allFilters => 'Tüm filtreler';
 }

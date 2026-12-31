@@ -90,7 +90,7 @@ def test_fantasy_member_after_dart_format_removed_comma(app, tmp_path):
     )
     assert _run(app, make_run(tmp_path, needs_face=True), collection="fantasy", enum_name="specter") == 0
     dart = dart_path.read_text()
-    assert "  frozen,\n  specter,\n  // @shadergen:enum:fantasy\n  ;" in dart
+    assert "  frozen,\n  specter,\n  // @shadergen:enum:fantasy\n" in dart
     assert "MirrorFilter.specter => true,\n        // @shadergen:needsFace" in dart
     assert "// @shadergen:collection:fantasy\n        MirrorFilter.specter ||" in dart
     assert "MirrorFilter.specter => 'shaders/filter_specter.frag'" in dart
@@ -166,6 +166,9 @@ def test_real_flutter_roundtrip(tmp_path):
         app,
         ignore=shutil.ignore_patterns("build", ".dart_tool", "ios", "android", "macos", "windows", "linux", "web"),
     )
+    # telemetry_test.dart reads ../docs/telemetry.md, so mirror the repo layout.
+    (tmp_path / "docs").mkdir()
+    shutil.copy(PROJECT_ROOT / "docs" / "telemetry.md", tmp_path / "docs" / "telemetry.md")
     rc = integrate.integrate(make_run(tmp_path), "hologram", "Holo", "◇", "art", app_dir=app)
     assert rc == 0
     out = subprocess.run(["flutter", "test", "test/shader_contract_test.dart"], cwd=app, capture_output=True, text=True)

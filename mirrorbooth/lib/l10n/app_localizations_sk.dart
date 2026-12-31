@@ -96,6 +96,48 @@ class AppLocalizationsSk extends AppLocalizations {
   String get collectionFantasy => 'Fantasy';
 
   @override
+  String get collectionPacks => 'Balíčky';
+
+  @override
+  String get packMosaic => 'Mozaika';
+
+  @override
+  String get packHalftone => 'Raster';
+
+  @override
+  String get packSketch => 'Skica';
+
+  @override
+  String get packOptics => 'Optika';
+
+  @override
+  String get packKaleido => 'Kaleido';
+
+  @override
+  String get packTiles => 'Dlaždice';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Tvár';
+
+  @override
+  String get packLayers => 'Vrstvy';
+
+  @override
+  String get packPaint => 'Maľba';
+
+  @override
+  String get packColor => 'Farba';
+
+  @override
+  String get packLight => 'Svetlo';
+
+  @override
   String get audioEffectNone => 'Normálny';
 
   @override
@@ -308,4 +350,33 @@ class AppLocalizationsSk extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Všetky filtre za $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Už máš $count kolekcií, započítali sme ich',
+      many: 'Už máš $count kolekcie, započítali sme ich',
+      few: 'Už máš $count kolekcie, započítali sme ich',
+      one: 'Už máš $count kolekciu, započítali sme ju',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Nastavenia';
+
+  @override
+  String get statsToggle => 'Anonymné štatistiky používania';
+
+  @override
+  String get statsToggleHint =>
+      'Pomáhajú zlepšovať aplikáciu. Iba ktoré funkcie sa používajú a ako dlho, nikdy tvoje fotky ani nič, čo by ťa identifikovalo.';
+
+  @override
+  String get rateApp => 'Ohodnotiť aplikáciu';
+
+  @override
+  String get allFilters => 'Všetky filtre';
 }

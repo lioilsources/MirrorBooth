@@ -96,6 +96,48 @@ class AppLocalizationsUr extends AppLocalizations {
   String get collectionFantasy => 'خیالی';
 
   @override
+  String get collectionPacks => 'پیکس';
+
+  @override
+  String get packMosaic => 'موزیک';
+
+  @override
+  String get packHalftone => 'ہاف ٹون';
+
+  @override
+  String get packSketch => 'خاکہ';
+
+  @override
+  String get packOptics => 'آپٹکس';
+
+  @override
+  String get packKaleido => 'کیلیڈو';
+
+  @override
+  String get packTiles => 'ٹائلز';
+
+  @override
+  String get packGlitch => 'گلچ';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'چہرہ';
+
+  @override
+  String get packLayers => 'تہیں';
+
+  @override
+  String get packPaint => 'پینٹ';
+
+  @override
+  String get packColor => 'رنگ';
+
+  @override
+  String get packLight => 'روشنی';
+
+  @override
   String get audioEffectNone => 'عام';
 
   @override
@@ -309,4 +351,31 @@ class AppLocalizationsUr extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'تمام فلٹرز $price میں';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آپ کے پاس پہلے سے $count کلیکشنز ہیں، ہم نے انہیں شمار کر لیا ہے',
+      one: 'آپ کے پاس پہلے سے 1 کلیکشن ہے، ہم نے اسے شمار کر لیا ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'ترتیبات';
+
+  @override
+  String get statsToggle => 'گمنام استعمال کے اعداد و شمار';
+
+  @override
+  String get statsToggleHint =>
+      'ایپ کو بہتر بنانے میں مدد کرتا ہے۔ صرف یہ کہ کون سی خصوصیات کتنی دیر استعمال ہوتی ہیں، آپ کی تصاویر یا آپ کی شناخت کرنے والی کوئی چیز کبھی نہیں۔';
+
+  @override
+  String get rateApp => 'ایپ کو ریٹ کریں';
+
+  @override
+  String get allFilters => 'تمام فلٹرز';
 }

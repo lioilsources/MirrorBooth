@@ -96,6 +96,48 @@ class AppLocalizationsHi extends AppLocalizations {
   String get collectionFantasy => 'फ़ैंटेसी';
 
   @override
+  String get collectionPacks => 'पैक';
+
+  @override
+  String get packMosaic => 'मोज़ेक';
+
+  @override
+  String get packHalftone => 'हाफ़टोन';
+
+  @override
+  String get packSketch => 'स्केच';
+
+  @override
+  String get packOptics => 'ऑप्टिक्स';
+
+  @override
+  String get packKaleido => 'कैलिडो';
+
+  @override
+  String get packTiles => 'टाइल्स';
+
+  @override
+  String get packGlitch => 'ग्लिच';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'चेहरा';
+
+  @override
+  String get packLayers => 'परतें';
+
+  @override
+  String get packPaint => 'पेंट';
+
+  @override
+  String get packColor => 'रंग';
+
+  @override
+  String get packLight => 'रोशनी';
+
+  @override
   String get audioEffectNone => 'सामान्य';
 
   @override
@@ -310,4 +352,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'सभी फ़िल्टर $price में';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आपके पास पहले से $count संग्रह हैं, हमने उन्हें घटा दिया है',
+      one: 'आपके पास पहले से 1 संग्रह है, हमने उसे घटा दिया है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'सेटिंग्स';
+
+  @override
+  String get statsToggle => 'अनाम उपयोग आँकड़े';
+
+  @override
+  String get statsToggleHint =>
+      'ऐप को बेहतर बनाने में मदद करते हैं। केवल कौन-सी सुविधाएँ कितनी देर इस्तेमाल हुईं, कभी आपकी फ़ोटो या आपकी पहचान बताने वाली कोई चीज़ नहीं।';
+
+  @override
+  String get rateApp => 'ऐप को रेटिंग दें';
+
+  @override
+  String get allFilters => 'सभी फ़िल्टर';
 }

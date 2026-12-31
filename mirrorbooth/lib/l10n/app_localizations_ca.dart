@@ -96,6 +96,48 @@ class AppLocalizationsCa extends AppLocalizations {
   String get collectionFantasy => 'Fantasia';
 
   @override
+  String get collectionPacks => 'Paquets';
+
+  @override
+  String get packMosaic => 'Mosaic';
+
+  @override
+  String get packHalftone => 'Trama';
+
+  @override
+  String get packSketch => 'Esbós';
+
+  @override
+  String get packOptics => 'Òptica';
+
+  @override
+  String get packKaleido => 'Calidoscopi';
+
+  @override
+  String get packTiles => 'Rajoles';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Cara';
+
+  @override
+  String get packLayers => 'Capes';
+
+  @override
+  String get packPaint => 'Pintura';
+
+  @override
+  String get packColor => 'Color';
+
+  @override
+  String get packLight => 'Llum';
+
+  @override
   String get audioEffectNone => 'Normal';
 
   @override
@@ -307,4 +349,31 @@ class AppLocalizationsCa extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Tots els filtres per $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ja tens $count col·leccions, te les hem descomptat',
+      one: 'Ja tens 1 col·lecció, te l\'hem descomptat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Configuració';
+
+  @override
+  String get statsToggle => 'Estadístiques d\'ús anònimes';
+
+  @override
+  String get statsToggleHint =>
+      'Ajuda a millorar l\'app. Només quines funcions s\'utilitzen i quant de temps, mai les teves fotos ni res que t\'identifiqui.';
+
+  @override
+  String get rateApp => 'Valora l\'app';
+
+  @override
+  String get allFilters => 'Tots els filtres';
 }

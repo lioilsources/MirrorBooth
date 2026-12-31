@@ -96,6 +96,48 @@ class AppLocalizationsEl extends AppLocalizations {
   String get collectionFantasy => 'Φαντασία';
 
   @override
+  String get collectionPacks => 'Πακέτα';
+
+  @override
+  String get packMosaic => 'Μωσαϊκό';
+
+  @override
+  String get packHalftone => 'Ημιτονικό';
+
+  @override
+  String get packSketch => 'Σκίτσο';
+
+  @override
+  String get packOptics => 'Οπτική';
+
+  @override
+  String get packKaleido => 'Καλειδοσκόπιο';
+
+  @override
+  String get packTiles => 'Πλακάκια';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Πρόσωπο';
+
+  @override
+  String get packLayers => 'Στρώσεις';
+
+  @override
+  String get packPaint => 'Ζωγραφική';
+
+  @override
+  String get packColor => 'Χρώμα';
+
+  @override
+  String get packLight => 'Φως';
+
+  @override
   String get audioEffectNone => 'Κανονικό';
 
   @override
@@ -312,4 +354,31 @@ class AppLocalizationsEl extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Όλα τα φίλτρα με $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Έχεις ήδη $count συλλογές, τις έχουμε πιστώσει',
+      one: 'Έχεις ήδη 1 συλλογή, την έχουμε πιστώσει',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Ρυθμίσεις';
+
+  @override
+  String get statsToggle => 'Ανώνυμα στατιστικά χρήσης';
+
+  @override
+  String get statsToggleHint =>
+      'Βοηθά στη βελτίωση της εφαρμογής. Μόνο ποιες λειτουργίες χρησιμοποιούνται και για πόση ώρα, ποτέ οι φωτογραφίες σου ή κάτι που σε ταυτοποιεί.';
+
+  @override
+  String get rateApp => 'Βαθμολόγησε την εφαρμογή';
+
+  @override
+  String get allFilters => 'Όλα τα φίλτρα';
 }

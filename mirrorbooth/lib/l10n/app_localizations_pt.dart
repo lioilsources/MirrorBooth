@@ -96,6 +96,48 @@ class AppLocalizationsPt extends AppLocalizations {
   String get collectionFantasy => 'Fantasia';
 
   @override
+  String get collectionPacks => 'Pacotes';
+
+  @override
+  String get packMosaic => 'Mosaico';
+
+  @override
+  String get packHalftone => 'Retícula';
+
+  @override
+  String get packSketch => 'Esboço';
+
+  @override
+  String get packOptics => 'Óptica';
+
+  @override
+  String get packKaleido => 'Caleido';
+
+  @override
+  String get packTiles => 'Azulejos';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Rosto';
+
+  @override
+  String get packLayers => 'Camadas';
+
+  @override
+  String get packPaint => 'Pintura';
+
+  @override
+  String get packColor => 'Cor';
+
+  @override
+  String get packLight => 'Luz';
+
+  @override
   String get audioEffectNone => 'Normal';
 
   @override
@@ -309,6 +351,33 @@ class AppLocalizationsPt extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Todos os filtros por $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Você já tem $count coleções, já descontamos',
+      one: 'Você já tem 1 coleção, já descontamos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Definições';
+
+  @override
+  String get statsToggle => 'Estatísticas de uso anónimas';
+
+  @override
+  String get statsToggleHint =>
+      'Ajudam a melhorar a app. Apenas que funções são usadas e durante quanto tempo, nunca as suas fotos nem nada que o identifique.';
+
+  @override
+  String get rateApp => 'Avaliar o app';
+
+  @override
+  String get allFilters => 'Todos os filtros';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -401,6 +470,48 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get collectionFantasy => 'Fantasia';
+
+  @override
+  String get collectionPacks => 'Pacotes';
+
+  @override
+  String get packMosaic => 'Mosaico';
+
+  @override
+  String get packHalftone => 'Meio-tom';
+
+  @override
+  String get packSketch => 'Esboço';
+
+  @override
+  String get packOptics => 'Ótica';
+
+  @override
+  String get packKaleido => 'Caleido';
+
+  @override
+  String get packTiles => 'Mosaicos';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Rosto';
+
+  @override
+  String get packLayers => 'Camadas';
+
+  @override
+  String get packPaint => 'Pintura';
+
+  @override
+  String get packColor => 'Cor';
+
+  @override
+  String get packLight => 'Luz';
 
   @override
   String get audioEffectNone => 'Normal';
@@ -617,4 +728,31 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String unlockAllFor(String price) {
     return 'Todos os filtros por $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Já tens $count coleções, descontámo-las',
+      one: 'Já tens 1 coleção, descontámo-la',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Definições';
+
+  @override
+  String get statsToggle => 'Estatísticas de utilização anónimas';
+
+  @override
+  String get statsToggleHint =>
+      'Ajuda a melhorar a app. Apenas quais as funcionalidades usadas e durante quanto tempo, nunca as tuas fotos nem nada que te identifique.';
+
+  @override
+  String get rateApp => 'Avaliar a app';
+
+  @override
+  String get allFilters => 'Todos os filtros';
 }

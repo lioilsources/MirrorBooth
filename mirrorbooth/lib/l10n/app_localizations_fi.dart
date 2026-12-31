@@ -96,6 +96,48 @@ class AppLocalizationsFi extends AppLocalizations {
   String get collectionFantasy => 'Fantasia';
 
   @override
+  String get collectionPacks => 'Paketit';
+
+  @override
+  String get packMosaic => 'Mosaiikki';
+
+  @override
+  String get packHalftone => 'Rasteri';
+
+  @override
+  String get packSketch => 'Luonnos';
+
+  @override
+  String get packOptics => 'Optiikka';
+
+  @override
+  String get packKaleido => 'Kaleido';
+
+  @override
+  String get packTiles => 'Laatat';
+
+  @override
+  String get packGlitch => 'Glitch';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'Kasvot';
+
+  @override
+  String get packLayers => 'Kerrokset';
+
+  @override
+  String get packPaint => 'Maalaus';
+
+  @override
+  String get packColor => 'Väri';
+
+  @override
+  String get packLight => 'Valo';
+
+  @override
   String get audioEffectNone => 'Normaali';
 
   @override
@@ -307,4 +349,31 @@ class AppLocalizationsFi extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'Kaikki suodattimet hintaan $price';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sinulla on jo $count kokoelmaa, hyvitimme ne',
+      one: 'Sinulla on jo 1 kokoelma, hyvitimme sen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'Asetukset';
+
+  @override
+  String get statsToggle => 'Anonyymit käyttötilastot';
+
+  @override
+  String get statsToggleHint =>
+      'Auttaa parantamaan sovellusta. Vain mitä toimintoja käytetään ja kuinka pitkään, ei koskaan kuviasi tai mitään, mikä tunnistaa sinut.';
+
+  @override
+  String get rateApp => 'Arvioi sovellus';
+
+  @override
+  String get allFilters => 'Kaikki suodattimet';
 }

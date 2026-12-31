@@ -96,6 +96,48 @@ class AppLocalizationsTa extends AppLocalizations {
   String get collectionFantasy => 'கற்பனை';
 
   @override
+  String get collectionPacks => 'பேக்குகள்';
+
+  @override
+  String get packMosaic => 'மொசைக்';
+
+  @override
+  String get packHalftone => 'ஹாஃப்டோன்';
+
+  @override
+  String get packSketch => 'ஸ்கெட்ச்';
+
+  @override
+  String get packOptics => 'ஆப்டிக்ஸ்';
+
+  @override
+  String get packKaleido => 'கலைடோ';
+
+  @override
+  String get packTiles => 'டைல்ஸ்';
+
+  @override
+  String get packGlitch => 'கிளிட்ச்';
+
+  @override
+  String get packVhs => 'VHS';
+
+  @override
+  String get packFace => 'முகம்';
+
+  @override
+  String get packLayers => 'அடுக்குகள்';
+
+  @override
+  String get packPaint => 'பெயிண்ட்';
+
+  @override
+  String get packColor => 'நிறம்';
+
+  @override
+  String get packLight => 'ஒளி';
+
+  @override
   String get audioEffectNone => 'இயல்பு';
 
   @override
@@ -311,4 +353,32 @@ class AppLocalizationsTa extends AppLocalizations {
   String unlockAllFor(String price) {
     return 'அனைத்து வடிப்பான்களும் $priceக்கு';
   }
+
+  @override
+  String bundleCredited(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'உங்களிடம் ஏற்கனவே $count தொகுப்புகள் உள்ளன, அவற்றை வரவு வைத்துள்ளோம்',
+      one: 'உங்களிடம் ஏற்கனவே 1 தொகுப்பு உள்ளது, அதை வரவு வைத்துள்ளோம்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get a11ySettings => 'அமைப்புகள்';
+
+  @override
+  String get statsToggle => 'பெயரற்ற பயன்பாட்டு புள்ளிவிவரம்';
+
+  @override
+  String get statsToggleHint =>
+      'செயலியை மேம்படுத்த உதவுகிறது. எந்த அம்சங்கள் எவ்வளவு நேரம் பயன்படுத்தப்படுகின்றன என்பது மட்டும், உங்கள் புகைப்படங்களோ உங்களை அடையாளம் காட்டும் எதுவுமோ ஒருபோதும் இல்லை.';
+
+  @override
+  String get rateApp => 'செயலியை மதிப்பிடுங்கள்';
+
+  @override
+  String get allFilters => 'அனைத்து வடிப்பான்கள்';
 }
